@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مدیریت سایت پژوهشسرا</title>
+  <style>
+    :root{--nav:#101b2c;--brand:#22bba9;--line:#dce5ee}
+    *{box-sizing:border-box}
+    body{margin:0;background:#eef3f8;color:#17243a;font-family:Tahoma,sans-serif}
+    button,input,textarea,select{font:inherit}
+    .login{min-height:100vh;display:grid;place-items:center;padding:20px}
+    .card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px #17243a18}
+    h1,h2,h3{margin-top:0}
+    .muted{color:#6d7b90;font-size:12px}
+    label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
+    input,textarea,select{width:100%;border:1px solid #ccd7e4;border-radius:10px;padding:10px;background:#fff}
+    textarea{min-height:70px;resize:vertical}
+    button{border:0;border-radius:10px;padding:9px 13px;cursor:pointer}
+    .primary{background:var(--brand);color:#fff;font-weight:800}
+    .danger{background:#fee5e5;color:#a52d2d}
+    .ghost{background:#edf2f7;color:#31445d}
+    .shell{display:none;min-height:100vh}
+    .shell.open{display:grid;grid-template-columns:230px 1fr}
+    aside{background:var(--nav);color:#fff;padding:18px}
+    aside h2{font-size:16px}
+    aside button{display:block;width:100%;margin:6px 0;text-align:right;background:transparent;color:#cad6e4}
+    aside button.on{background:#ffffff18;color:#fff}
+    main{padding:22px;min-width:0}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+    .tab{display:none}.tab.open{display:block}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .row{display:grid;grid-template-columns:140px 1fr 90px auto;gap:8px;align-items:end;padding:8px;border-bottom:1px solid #edf1f5}
+    .row:last-child{border-bottom:0}
+    .status{position:fixed;bottom:14px;left:14px;background:#132840;color:#fff;border-radius:10px;padding:9px 13px;display:none}
+    .status.show{display:block}
+    @media(max-width:760px){.shell.open{display:block}.shell aside{position:static}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.topline{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <section class="login" id="login">
+    <div class="card">
+      <h1>ورود به مدیریت</h1>
+      <p class="muted" id="loginHelp"></p>
+      <label>نام کاربری</label><input id="loginUser" autocomplete="username">
+      <label>رمز عبور</label><input id="loginPass" type="password" autocomplete="current-password">
+      <div class="actions"><button class="primary" id="loginBtn">ورود</button></div>
+      <p class="muted">این پنل یک قفل سمت مرورگر است. رمز را با افراد غیرمجاز به اشتراک نگذارید.</p>
+    </div>
+  </section>
+
+  <div class="shell" id="shell">
+    <aside>
+      <h2>مدیریت سایت</h2>
+      <button class="on" data-tab="general">تنظیمات کلی</button>
+      <button data-tab="domains">حوزه‌ها و کارت‌ها</button>
+      <button data-tab="tracks">گرایش‌ها</button>
+      <button data-tab="github">اتصال به گیت‌هاب</button>
+      <button id="logout">خروج</button>
+    </aside>
+    <main>
+      <div class="topline"><h1>پنل ویرایش محتوای سایت</h1><button class="ghost" id="exportBtn">دریافت فایل JSON</button></div>
+
+      <section class="tab open" id="tab-general">
+        <div class="panel grid">
+          <div><label>عنوان سایت</label><input id="title"></div>
+          <div><label>متن برجسته زیر عنوان</label><input id="subtitle"></div>
+          <div style="grid-column:1/-1"><label>متن طراح و سازنده</label><input id="maker"></div>
+          <div><label>رنگ اصلی</label><input id="primary" type="color"></div>
+          <div><label>رنگ دوم</label><input id="secondary" type="color"></div>
+          <div><label>رنگ نوار بالا</label><input id="nav" type="color"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-domains">
+        <div class="panel">
+          <div class="actions"><button class="primary" id="addDomain">افزودن حوزه</button></div>
+          <div id="domainList"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-tracks">
+        <div class="panel">
+          <div class="actions"><button class="primary" id="addTrack">افزودن گرایش</button></div>
+          <div id="trackList"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-github">
+        <div class="panel">
+          <p class="muted">برای انتشار تغییرات، یک Personal Access Token با دسترسی <b>Contents: Read and write</b> روی همین ریپازیتوری ایجاد کنید.</p>
+          <label>توکن گیت‌هاب</label><input id="token" type="password" autocomplete="off">
+          <label><input id="rememberToken" type="checkbox" style="width:auto"> نگهداری توکن در مرورگر تا زمان خروج از پنل</label>
+          <div class="actions"><button class="primary" id="saveGithub">ذخیره و انتشار در گیت‌هاب</button></div>
+          <p class="muted">ریپازیتوری: mohsenarchitect64-dot/pajohesh · شاخه: main</p>
+        </div>
+      </section>
+
+      <div class="actions"><button class="primary" id="saveLocal">ذخیره موقت در مرورگر</button></div>
+    </main>
+  </div>
+  <div class="status" id="status"></div>
+
+  <script>
+  var data=null;
+  var owner='mohsenarchitect64-dot',repo='pajohesh',branch='main';
+  var statusEl=document.getElementById('status');
+  function status(s){statusEl.textContent=s;statusEl.classList.add('show');setTimeout(function(){statusEl.classList.remove('show')},2200)}
+  async function sha(s){var b=new TextEncoder().encode(s);var h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+  function credKey(){var u=document.getElementById('loginUser').value.trim();return 'pajohesh-admin:'+u}
+  function setupView(){
+    var old=localStorage.getItem('pajohesh-admin');
+    document.getElementById('loginHelp').textContent=old?'نام کاربری و رمز خود را وارد کنید.':'برای اولین ورود، نام کاربری و رمز را وارد کنید؛ همین اطلاعات رمز ورود پنل خواهند بود.';
+  }
+  async function login(){
+    var u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;
+    if(!u||!p){status('نام کاربری و رمز را کامل کنید');return}
+    var old=JSON.parse(localStorage.getItem('pajohesh-admin')||'null');
+    var hash=await sha(u.toLowerCase()+':'+p);
+    if(!old){localStorage.setItem('pajohesh-admin',JSON.stringify({user:u,hash:hash}));openShell()}
+    else if(old.user.toLowerCase()===u.toLowerCase()&&old.hash===hash){openShell()}
+    else status('نام کاربری یا رمز اشتباه است');
+  }
+  document.getElementById('loginBtn').onclick=login;
+  document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+  document.getElementById('logout').onclick=function(){document.getElementById('shell').classList.remove('open');document.getElementById('login').style.display='grid';document.getElementById('loginPass').value='';sessionStorage.removeItem('pajohesh-token')};
+
+  function openShell(){
+    document.getElementById('login').style.display='none';
+    document.getElementById('shell').classList.add('open');
+    loadContent();
+  }
+  async function loadContent(){
+    var local=localStorage.getItem('pajohesh-content');
+    if(local){data=JSON.parse(local)}
+    else{
+      try{data=await (await fetch('./content.json',{cache:'no-store'})).json()}
+      catch(e){data={title:'',subtitle:'',maker:'',theme:{primary:'#22bba9',secondary:'#567ee7',nav:'#101b2c'},domains:[],tracks:[],guides:{}}}
+    }
+    fillGeneral();renderDomains();renderTracks();
+  }
+  function fillGeneral(){
+    document.getElementById('title').value=data.title||'';document.getElementById('subtitle').value=data.subtitle||'';document.getElementById('maker').value=data.maker||'';document.getElementById('primary').value=data.theme.primary||'#22bba9';document.getElementById('secondary').value=data.theme.secondary||'#567ee7';document.getElementById('nav').value=data.theme.nav||'#101b2c';
+  }
+  function collectGeneral(){
+    data.title=document.getElementById('title').value;data.subtitle=document.getElementById('subtitle').value;data.maker=document.getElementById('maker').value;
+    data.theme={primary:document.getElementById('primary').value,secondary:document.getElementById('secondary').value,nav:document.getElementById('nav').value};
+  }
+  function renderDomains(){
+    var el=document.getElementById('domainList');el.innerHTML='';
+    (data.domains||[]).forEach(function(d,i){
+      var row=document.createElement('div');row.className='row';
+      row.innerHTML='<div><input value="'+escapeHtml(d.icon||'')+'" aria-label="آیکن"><input value="'+escapeHtml(d.id||'')+'" aria-label="شناسه" style="margin-top:5px"></div><div><input value="'+escapeHtml(d.name||'')+'" aria-label="نام حوزه"><textarea aria-label="توضیح">'+escapeHtml(d.description||'')+'</textarea></div><input type="color" value="'+escapeHtml(d.color||'#6075d8')+'" aria-label="رنگ"><button class="danger" type="button">حذف</button>';
+      var ins=row.querySelectorAll('input'),ta=row.querySelector('textarea');
+      ins[0].oninput=function(){d.icon=ins[0].value};ins[1].oninput=function(){d.id=ins[1].value};ins[2].oninput=function(){d.color=ins[2].value};
+      ins[2].style.height='38px';ta.oninput=function(){d.description=ta.value};row.querySelector('input[aria-label="نام حوزه"]').oninput=function(){d.name=this.value};
+      row.querySelector('.danger').onclick=function(){if(confirm('این حوزه حذف شود؟')){data.domains.splice(i,1);renderDomains()}};
+      el.appendChild(row);
+    });
+  }
+  function renderTracks(){
+    var el=document.getElementById('trackList');el.innerHTML='';
+    (data.tracks||[]).forEach(function(t,i){
+      var row=document.createElement('div');row.className='row';
+      var options=(data.domains||[]).map(function(d){return '<option value="'+escapeAttr(d.id)+'">'+escapeHtml(d.name)+' </option>'}).join('');
+      row.innerHTML='<select aria-label="حوزه">'+options+'</select><div><input value="'+escapeHtml(t.name||'')+'" aria-label="نام گرایش"><input value="'+escapeHtml(t.category||'')+'" aria-label="دسته"><input value="'+escapeHtml(t.effect||'')+'" aria-label="اثر"><input value="'+escapeHtml(t.mode||'')+'" aria-label="شیوه"><textarea aria-label="خروجی">'+escapeHtml(t.delivery||'')+'</textarea></div><button class="danger" type="button">حذف</button>';
+      var sel=row.querySelector('select'),ins=row.querySelectorAll('input'),ta=row.querySelector('textarea');
+      sel.value=t.id;sel.onchange=function(){t.id=this.value};ins[0].oninput=function(){t.name=this.value};ins[1].oninput=function(){t.category=this.value};ins[2].oninput=function(){t.effect=this.value};ins[3].oninput=function(){t.mode=this.value};ta.oninput=function(){t.delivery=this.value};
+      row.querySelector('.danger').onclick=function(){if(confirm('این گرایش حذف شود؟')){data.tracks.splice(i,1);renderTracks()}};
+      el.appendChild(row);
+    });
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]})}
+  function escapeAttr(s){return escapeHtml(s)}
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('open')});document.getElementById('tab-'+b.dataset.tab).classList.add('open')}});
+  document.getElementById('addDomain').onclick=function(){data.domains.push({id:'new-'+Date.now(),name:'حوزه جدید',icon:'⭐',description:'توضیح حوزه',aiHelp:[],color:'#6075d8'});renderDomains()};
+  document.getElementById('addTrack').onclick=function(){var id=(data.domains[0]||{}).id||'';data.tracks.push({id:id,name:'گرایش جدید',category:'پژوهش و مقاله',effect:'اثر پژوهشی',mode:'ترکیبی',delivery:'خروجی گرایش'});renderTracks()};
+  document.getElementById('saveLocal').onclick=function(){collectGeneral();localStorage.setItem('pajohesh-content',JSON.stringify(data));status('در مرورگر ذخیره شد')};
+  document.getElementById('exportBtn').onclick=function(){collectGeneral();var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='content.json';a.click();URL.revokeObjectURL(a.href)};
+  async function saveGithub(){
+    collectGeneral();
+    var token=sessionStorage.getItem('pajohesh-token')||document.getElementById('token').value.trim();
+    if(!token){status('توکن گیت‌هاب را وارد کنید');document.querySelector('[data-tab="github"]').click();return}
+    if(document.getElementById('rememberToken').checked)sessionStorage.setItem('pajohesh-token',token);
+    var api='https://api.github.com/repos/'+owner+'/'+repo+'/contents/content.json';
+    var get=await fetch(api+'?ref='+branch,{headers:{Authorization:'Bearer '+token,'Accept':'application/vnd.github+json'}});
+    var shaValue='';
+    if(get.ok){var current=await get.json();shaValue=current.sha}
+    var bytes=new TextEncoder().encode(JSON.stringify(data,null,2));var base='';
+    for(var i=0;i<bytes.length;i+=32768)base+=btoa(String.fromCharCode.apply(null,bytes.subarray(i,i+32768)));
+    var res=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'Update site content from admin panel',content:base,branch:branch,sha:shaValue||undefined})});
+    if(!res.ok){var err=await res.text();status('خطا در انتشار: '+res.status);console.error(err);return}
+    localStorage.setItem('pajohesh-content',JSON.stringify(data));
+    status('در گیت‌هاب منتشر شد');
+  }
+  document.getElementById('saveGithub').onclick=saveGithub;
+  setupView();
+  </script>
+</body>
+</html>
