@@ -231,52 +231,5 @@ var previousRender=render;render=function(){previousRender();document.querySelec
 .hero-art .orbit,.hero-art .orbit:before{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;content:none!important}.hero-art .orbit{overflow:hidden!important}.hero-art .orbit-ring,.hero-art .ring-one,.hero-art .ring-three{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}.hero-art .orbit-ring .orb{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.hero-art .orbit-ring .orb svg{width:20px!important;height:20px!important;filter:none!important}.hero-art .ring-one{width:58px!important;height:58px!important}.hero-art .ring-three{width:80px!important;height:80px!important}.hero-art .ring-one .orb{transform:translate(-50%,-50%) rotate(var(--a)) translateX(29px)!important}.hero-art .ring-three .orb{transform:translate(-50%,-50%) rotate(var(--a)) translateX(40px)!important}.hero-art .core{width:26px!important;height:26px!important}.hero-art .core svg{width:14px!important;height:14px!important}
 @media(max-width:850px){.hero-art .orbit{width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;border:0!important}.hero-art .ring-one{width:56px!important;height:56px!important}.hero-art .ring-three{width:70px!important;height:70px!important}.hero-art .orbit-ring .orb{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}.hero-art .orbit-ring .orb svg{width:18px!important;height:18px!important}.hero-art .ring-one .orb{transform:translate(-50%,-50%) rotate(var(--a)) translateX(28px)!important}.hero-art .ring-three .orb{transform:translate(-50%,-50%) rotate(var(--a)) translateX(35px)!important}.hero-art .core{width:24px!important;height:24px!important}.hero-art .core svg{width:13px!important;height:13px!important}}
 </style>
-<script>
-(function(){
-  fetch('./content.json',{cache:'no-store'})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(c){
-      if(!c)return;
-      if(c.title){
-        document.getElementById('siteTitle').textContent=c.title;
-        document.getElementById('footerTitle').textContent=c.title;
-        document.title=c.title;
-      }
-      if(c.subtitle){
-        var accent=document.getElementById('heroAccent');
-        var title=document.getElementById('heroTitle');
-        title.innerHTML='علاقه‌ات را پیدا کن،<br><span id="heroAccent">'+c.subtitle+'</span>';
-        if(accent&&accent.parentElement===title)accent.textContent=c.subtitle;
-      }
-      if(c.maker){
-        document.getElementById('makerText').textContent=c.maker;
-        document.getElementById('footerMaker').textContent=c.maker;
-        document.getElementById('creditBottom').textContent=c.maker;
-      }
-      if(c.theme){
-        document.documentElement.style.setProperty('--site-primary',c.theme.primary||'#22bba9');
-        document.documentElement.style.setProperty('--site-secondary',c.theme.secondary||'#567ee7');
-        document.documentElement.style.setProperty('--site-nav',c.theme.nav||'#101b2c');
-      }
-      if(Array.isArray(c.domains)&&Array.isArray(c.tracks)){
-        D=c.domains.map(function(d,i){return [d.id,d.name,d.icon,d.description,d.aiHelp||[],d.color||'#6075d8']});
-        raw={};
-        c.domains.forEach(function(d){raw[d.id]=''});
-        c.tracks.forEach(function(t){
-          var line=[t.name,t.category,t.effect,t.mode,t.delivery].join('|');
-          raw[t.id]=(raw[t.id]?raw[t.id]+'\n':'')+line;
-        });
-        rows=[];
-        Object.keys(raw).forEach(function(id){
-          raw[id].split('\n').forEach(function(line){
-            if(line)rows.push([id].concat(line.split('|')));
-          });
-        });
-        if(c.guides)window.trackGuides=c.guides;
-        if(typeof render==='function')render();
-      }
-    })
-    .catch(function(){});
-})();
-</script>
+<style>.footer-access a[href="./admin.html"]{display:none!important}</style>
 </body></html>
