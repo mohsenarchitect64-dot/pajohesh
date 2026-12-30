@@ -29,7 +29,7 @@ footer{background:#101b2c;color:#d9e3ed;padding:17px 0}.foot{display:flex;justif
 <div class="callout" style="display:none"><b>نشان‌های مسیر</b><p>نشان‌ها فقط برای پیگیری مسیرهای بررسی‌شده هستند. نشان کانال با انتخاب خود کاربر ثبت می‌شود و سایت عضویت واقعی را بررسی نمی‌کند. هیچ‌کدام روی نتیجه‌ی رسمی مسابقه اثر ندارد.</p></div>
 </section>
 <section class="view" id="view-guide"><div class="guide guide-simple"><article class="step"><span class="num">۱</span><h3>مسیر مناسب را انتخاب کن</h3><p>حوزه و گرایش را بزن؛ پنجره‌ی همان گرایش شرایط، خروجی و کارهای لازم را نشان می‌دهد.</p></article><article class="step"><span class="num">۲</span><h3>اثر را بساز و مستند کن</h3><p>طبق مراحل گرایش پیش برو؛ نسخه‌ها، منابع، داده‌های واقعی و سهم اعضای تیم را نگه دار و برای دفاع آماده شو.</p></article><article class="step channel-guide"><span class="num">۳</span><h3>کانال هوش مصنوعی محسن گلریز</h3><p>برای اطلاع از جزییات و دریافت شیوه نامه به ادمین کانال پیام دهید.</p><a class="channel" href="http://ble.ir/ai_worldd" target="_blank" rel="noopener noreferrer">بله · http://ble.ir/ai_worldd</a><a class="channel" href="https://eitaa.com/ai_worldd" target="_blank" rel="noopener noreferrer">ایتا · https://eitaa.com/ai_worldd</a></article></div></section>
-</main><footer><div class="shell foot"><div class="footer-title"><b id="footerTitle">نقشه‌راه مسابقات علمی‌پژوهشی پژوهشسرا</b><small id="footerMaker">طراح و تهیه کننده: دکتر محسن گلریز، کارشناس پژوهشسرای اندیشه پویا، تهران</small></div><div class="footer-access"><b>تماس با ما</b><a href="http://ble.ir/ai_worldd" target="_blank" rel="noopener noreferrer">کانال بله</a><a href="https://eitaa.com/ai_worldd" target="_blank" rel="noopener noreferrer">کانال ایتا</a><button type="button" class="audio-toggle" id="audioToggle" aria-pressed="false">پخش موسیقی ملایم</button><a href="./admin.html">مدیریت سایت</a></div></div><div class="shell channel-note">برای اطلاع از جزییات و دریافت شیوه نامه به ادمین کانال پیام دهید.</div><div class="shell credit-bottom" id="creditBottom">طراح و تهیه کننده: دکتر محسن گلریز، کارشناس پژوهشسرای اندیشه پویا، تهران</div></footer>
+</main><footer><div class="shell foot"><div class="footer-title"><b id="footerTitle">نقشه‌راه مسابقات علمی‌پژوهشی پژوهشسرا</b><small id="footerMaker">طراح و تهیه کننده: دکتر محسن گلریز، کارشناس پژوهشسرای اندیشه پویا، تهران</small></div><div class="footer-access"><b>تماس با ما</b><a href="http://ble.ir/ai_worldd" target="_blank" rel="noopener noreferrer">کانال بله</a><a href="https://eitaa.com/ai_worldd" target="_blank" rel="noopener noreferrer">کانال ایتا</a><a href="./admin.html">مدیریت سایت</a></div></div><div class="shell channel-note">برای اطلاع از جزییات و دریافت شیوه نامه به ادمین کانال پیام دهید.</div><div class="shell credit-bottom" id="creditBottom">طراح و تهیه کننده: دکتر محسن گلریز، کارشناس پژوهشسرای اندیشه پویا، تهران</div></footer>
 <div class="modalBg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modalHead"><div class="modalTop"><div><span class="tag" id="mDomain"></span><h2 id="modalTitle"></h2></div><button class="close" id="close" aria-label="بستن">×</button></div><span class="tag gray" id="mType"></span> <span class="tag gray" id="mMode"></span></div><div class="modalBody" id="modalBody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 var D=[
@@ -143,7 +143,7 @@ Object.assign(guides,{
 'دفاع سایبری':['تیم دونفره؛ چالش‌های CTF از حوزه وب، رمزنگاری، نهان‌نگاری، جرم‌یابی دیجیتال، مهندسی معکوس و منطق.','فقط محیط مجاز مسابقه را بررسی کن؛ به زیرساخت مسابقه حمله نکن و پاسخ و شواهد حل را برای دفاع ثبت کن.']
 });window.trackGuides=guides;var originalDetail=detail; detail=function(r){var d=dom(r[0]),g=guides[r[1]];document.querySelector(".modal").style.setProperty("--tone",d[5]||"#6075d8");if(!g){g=['شرایط پایه، تعداد اعضا و قالب تحویل را از بخش همین گرایش در شیوه‌نامه‌ی رسمی بررسی کن.','خروجی مشخص‌شده در کارت را آماده کن؛ روند کار، منابع، نسخه‌ها و سهم اعضا را مستند و برای ارائه تمرین کن.']}document.getElementById('mDomain').textContent=d[2]+' '+d[1];document.getElementById('modalTitle').textContent=r[1];document.getElementById('mType').textContent=r[2];document.getElementById('mMode').textContent=r[4];document.getElementById('modalBody').innerHTML='<p>'+g[0]+'</p><h3>تمرکز این گرایش</h3><p>'+g[1]+'</p><h3>چک‌لیست آماده‌سازی</h3><ul><li>قالب و مدارک همین گرایش را با شیوه‌نامه تطبیق بده.</li><li>منابع، داده‌ها و مراحل کار را نگه دار.</li><li>اگر از هوش مصنوعی استفاده کردی، ابزار و بخش استفاده را ثبت و صحت خروجی را بررسی کن.</li></ul><div class="modalFoot"><span class="tag gray">نشان: مسیر بررسی شد</span><button class="btn primary" id="mark">'+(seen.includes(r[1])?'✓ بررسی شده':'ثبت بررسی مسیر')+'</button></div>';document.getElementById('modalBg').classList.add('open');document.getElementById('mark').onclick=function(){if(!seen.includes(r[1])){seen.push(r[1]);localStorage.setItem('seenTracks',JSON.stringify(seen));msg('نشان مسیر بررسی‌شده ثبت شد')}close()}};
 var oldRender=render;render=function(){var selected=!!(document.getElementById('q').value.trim()||document.getElementById('fd').value||document.getElementById('ft').value||document.getElementById('fm').value);document.body.classList.toggle('no-results-start',!selected);oldRender();document.body.classList.toggle('no-results-start',!selected);if(!selected){document.getElementById('count').textContent='برای دیدن مسیرها، یک حوزه یا نوع فعالیت انتخاب کن.'}};
-D.forEach(function(d,i){var colors=['#8b5cf6','#1689c7','#168b68','#c18a00','#d34e5e','#cf527c','#da7825','#485fce'];d.push(colors[i]);var b=document.querySelectorAll('.domain')[i];if(b)b.style.setProperty('--tone',colors[i]);});
+D.forEach(function(d,i){var colors=['#8b5cf6','#1689c7','#168b68','#c18a00','#d34e5e','#cf527c','#da7825','#485fce','#0f9f9a','#9b4dca','#4b8f3c','#d05a2a'];d.push(colors[i]);var b=document.querySelectorAll('.domain')[i];if(b)b.style.setProperty('--tone',colors[i]);});
 function noXP(){document.querySelectorAll('#xpTop,#xpAi').forEach(function(x){x.remove()})}noXP();render();
 })();
 </script><style>
@@ -319,12 +319,10 @@ var previousRender=render;render=function(){previousRender();document.querySelec
 <style>
 @font-face{font-family:Dana;src:local("Dana"),local("Dana VF");font-weight:100 900}
 html,body,button,input,select,textarea{font-family:Dana,IRANSans,"IRANSans Web",Tahoma,sans-serif!important}
-h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field label,.count b,.k,.footer-access b,.channel,.audio-toggle{font-family:"Yekan Bakh",Dana,IRANSans,Tahoma,sans-serif!important;font-weight:700!important}
+h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field label,.count b,.k,.footer-access b,.channel{font-family:"Yekan Bakh",Dana,IRANSans,Tahoma,sans-serif!important;font-weight:700!important}
 .domain,.track{--tone:#6075d8}
 .track{background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 11%,white),color-mix(in srgb,var(--tone) 5%,white))!important;border:1px solid color-mix(in srgb,var(--tone) 24%,white)!important;border-top:4px solid var(--tone)!important}
 .track .tag:first-child{color:var(--tone)!important;background:color-mix(in srgb,var(--tone) 13%,white)!important}
-.audio-toggle{border:1px solid #72fff177;background:#ffffff10;color:#eafaff;border-radius:12px;padding:6px 12px;font-size:10px;font-weight:700}
-.audio-toggle[aria-pressed="true"]{background:#1b756e;color:#fff}
 @media(max-width:850px){
   .shell{padding-inline:18px!important}
   .bar{min-height:112px!important;padding:58px 14px 10px!important;gap:8px}
@@ -338,7 +336,7 @@ h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field l
   .domain{min-height:112px!important;padding:9px 7px!important;border-radius:17px!important}
   .domain .ico{width:42px!important;height:42px!important;margin:0 auto 5px!important;border-radius:14px!important}
   .domain .ico svg{width:24px!important;height:24px!important}
-  .domain b{font-size:11px!important;line-height:1.55!important}
+  .domain b{font-size:12px!important;line-height:1.55!important}
   .domain small{font-size:9px!important}
   .grid{grid-template-columns:1fr!important;gap:9px!important}
   .track{padding:10px 11px!important;min-height:0!important;border-radius:17px!important;gap:3px!important}
@@ -348,10 +346,12 @@ h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field l
   .track p{font-size:11px!important}
   .track .tag{font-size:9px!important;padding:2px 6px!important}
   .track .trackFoot{margin-top:5px!important;padding-top:5px!important}
-  .guide-simple{width:100%;max-width:none!important;margin:0!important;gap:9px!important}
+  #view-guide{padding-block:14px 18px}
+  .guide-simple{width:100%;max-width:none!important;margin:0!important;gap:9px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .guide-simple .channel-guide{grid-column:1/-1}
   .guide-simple .step{min-height:0!important;padding:12px!important;border-radius:17px!important;gap:4px!important}
-  .guide-simple .step h3{font-size:15px!important;line-height:1.5}
-  .guide-simple .step p{font-size:12px!important;line-height:1.7!important}
+  .guide-simple .step h3{font-size:13px!important;line-height:1.5}
+  .guide-simple .step p{font-size:11px!important;line-height:1.7!important}
   .channel-guide .channel{font-size:11px!important;padding:6px 9px!important}
   .head h2{font-size:18px!important}
   .head p{font-size:11px!important}
@@ -361,9 +361,10 @@ h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field l
   .shell{padding-inline:16px!important}
   .domains{gap:8px!important}
   .domain{min-height:106px!important}
-  .domain b{font-size:10px!important}
-  .track h3{font-size:13px!important}
-  .guide-simple .step h3{font-size:14px!important}
+  .domain b{font-size:12px!important}
+  .track h3{font-size:14px!important}
+  .brand{max-width:calc(100% - 205px)!important}
+  .header-credit{left:54px!important;width:120px!important}
 }
 @media(max-width:360px){
   .header-credit{display:none!important}
@@ -371,41 +372,31 @@ h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field l
 }
 @media(prefers-reduced-motion:reduce){.domain,.track{transition:none!important}}
 </style>
+<button id="backToStart" class="back-to-start" type="button" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالای صفحه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+<style>
+.back-to-start{position:fixed;left:16px;bottom:16px;z-index:20;width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:50%;background:linear-gradient(135deg,#0d9e85,#3978d6);color:#fff;box-shadow:0 6px 20px #13284055;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-to-start.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-to-start svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.back-to-start{transition:none}}
+</style>
 <script>
 (function(){
-  var button=document.getElementById('audioToggle');
-  if(!button)return;
-  var context,nodes=[],master;
+  var button=document.getElementById('backToStart');
+  var tracks=document.getElementById('tracks');
+  var domains=document.getElementById('domainsAnchor');
+  function update(){button.classList.toggle('visible',window.scrollY>260)}
+  window.addEventListener('scroll',update,{passive:true});
   button.addEventListener('click',function(){
-    var enabled=button.getAttribute('aria-pressed')!=='true';
-    var AudioContextClass=window.AudioContext||window.webkitAudioContext;
-    if(!AudioContextClass){button.textContent='موسیقی در این مرورگر پشتیبانی نمی‌شود';button.disabled=true;return}
-    if(!context){
-      context=new AudioContextClass();
-      master=context.createGain();
-      master.gain.value=0;
-      master.connect(context.destination);
-      [130.81,196,261.63].forEach(function(frequency){
-        var oscillator=context.createOscillator(),gain=context.createGain();
-        oscillator.type='sine';
-        oscillator.frequency.value=frequency;
-        gain.gain.value=.22;
-        oscillator.connect(gain);
-        gain.connect(master);
-        oscillator.start();
-        nodes.push(oscillator);
-      });
+    var explore=document.getElementById('view-explore').classList.contains('show');
+    if(explore&&window.scrollY>=tracks.getBoundingClientRect().top+window.scrollY-160){
+      ['fd','ft','fm','q'].forEach(function(id){document.getElementById(id).value=''});
+      render();
+      domains.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
     }
-    if(enabled){
-      context.resume();
-      master.gain.setTargetAtTime(.035,context.currentTime,.8);
-      button.textContent='توقف موسیقی';
-    }else{
-      master.gain.setTargetAtTime(0,context.currentTime,.25);
-      button.textContent='پخش موسیقی ملایم';
-    }
-    button.setAttribute('aria-pressed',String(enabled));
+    window.scrollTo({top:0,behavior:'smooth'});
   });
+  update();
 })();
 </script>
 </body></html>
