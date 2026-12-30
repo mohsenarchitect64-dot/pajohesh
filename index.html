@@ -317,9 +317,10 @@ var previousRender=render;render=function(){previousRender();document.querySelec
 })();
 </script>
 <style>
-@font-face{font-family:Dana;src:local("Dana"),local("Dana VF");font-weight:100 900}
-html,body,button,input,select,textarea{font-family:Dana,IRANSans,"IRANSans Web",Tahoma,sans-serif!important}
-h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field label,.count b,.k,.footer-access b,.channel{font-family:"Yekan Bakh",Dana,IRANSans,Tahoma,sans-serif!important;font-weight:700!important}
+@font-face{font-family:Vazirmatn;src:url("./assets/fonts/Vazirmatn-VF.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Sahel;src:url("./assets/fonts/Sahel-VF.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+html,body,button,input,select,textarea{font-family:Vazirmatn,Tahoma,sans-serif!important}
+h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field label,.count b,.k,.footer-access b,.channel{font-family:Sahel,Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important}
 .domain,.track{--tone:#6075d8}
 .track{background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 11%,white),color-mix(in srgb,var(--tone) 5%,white))!important;border:1px solid color-mix(in srgb,var(--tone) 24%,white)!important;border-top:4px solid var(--tone)!important}
 .track .tag:first-child{color:var(--tone)!important;background:color-mix(in srgb,var(--tone) 13%,white)!important}
@@ -338,13 +339,14 @@ h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field l
   .domain .ico svg{width:24px!important;height:24px!important}
   .domain b{font-size:14px!important;line-height:1.5!important}
   .domain small{font-size:10px!important}
-  .grid{grid-template-columns:1fr!important;gap:9px!important}
-  .track{padding:10px 11px!important;min-height:0!important;border-radius:17px!important;gap:3px!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .track{padding:10px 8px!important;min-width:0!important;min-height:0!important;border-radius:17px!important;gap:3px!important}
   .track-icon{width:34px!important;height:34px!important;border-radius:12px!important}
   .track-icon svg{width:22px!important;height:22px!important}
-  .track h3{font-size:16px!important;line-height:1.5!important;margin:2px 0!important}
-  .track p{font-size:13px!important}
-  .track .tag{font-size:10px!important;padding:2px 7px!important}
+  .track h3{font-size:14px!important;line-height:1.5!important;margin:2px 0!important}
+  .track p{font-size:11px!important}
+  .track .tag{font-size:9px!important;padding:2px 6px!important}
+  .track .trackTop{flex-wrap:wrap;justify-content:center}
   .track .trackFoot{margin-top:5px!important;padding-top:5px!important}
   #view-guide{padding-block:14px 18px}
   .guide-simple{width:100%;max-width:none!important;margin:0!important;gap:9px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -362,7 +364,7 @@ h1,h2,h3,h4,b,strong,.brand b,.btn,.nav button,.domain b,.track h3,.tag,.field l
   .domains{gap:8px!important}
   .domain{min-height:106px!important}
   .domain b{font-size:14px!important}
-  .track h3{font-size:16px!important}
+  .track h3{font-size:14px!important}
   .brand{max-width:calc(100% - 205px)!important}
   .header-credit{left:54px!important;width:120px!important}
 }
